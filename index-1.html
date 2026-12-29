@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>A2ZPicks - Discover Better Products. Make Smarter Choices.</title>
+  <style>
+    :root {
+      --primary-blue: #1e40af;
+      --vivid-blue: #2563eb;
+      --royal-indigo: #4f46e5;
+      --neon-cyan: #06b6d4;
+      --emerald: #059669;
+      --amber-gold: #f59e0b;
+      --orange-cta: #ea580c;
+      --coral-pink: #f43f5e;
+      --purple-glow: #8b5cf6;
+      --dark-navy: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --card-white: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --shadow-3d: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(37, 99, 235, 0.08);
+      --shadow-3d-hover: 0 20px 38px -8px rgba(37, 99, 235, 0.24), 0 8px 18px -4px rgba(139, 92, 246, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #e0f2fe, #ede9fe, #fce7f3, #fef3c7, #dcfce7, #dbeafe);
+      background-size: 400% 400%;
+      animation: gradientAurora 16s ease infinite;
+      position: relative;
+    }
+
+    @keyframes gradientAurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 3D Floating Multicolour Orbs in Background */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #38bdf8, #3b82f6);
+      top: -60px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #f472b6, #a855f7);
+      top: 28%;
+      right: -100px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #fbbf24, #f97316);
+      bottom: 8%;
+      left: 10%;
+      animation-delay: -8s;
+    }
+
+    .orb-4 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #34d399, #06b6d4);
+      bottom: -50px;
+      right: 18%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(35px, -30px, 0) scale(1.08); }
+      100% { transform: translate3d(-25px, 35px, 0) scale(0.95); }
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* Top Flipkart/91mobiles Style App Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #4338ca 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(29, 78, 216, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .header-top-row {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px 5px 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
+    }
+
+    .brand-icon-3d {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-name-wrap h1 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .brand-name-wrap span {
+      display: block;
+      font-size: 0.66rem;
+      color: #dbeafe;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .hdr-btn:active { transform: scale(0.96); }
+
+    .hdr-btn .cnt {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .hdr-btn-admin {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border: none;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+    }
+
+    /* Prominent White Pill Search Bar */
+    .header-search-row {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 14px 10px;
+    }
+
+    .search-box-3d {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 4px 8px 4px 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .search-box-3d span.search-ico {
+      font-size: 1.05rem;
+      color: #2563eb;
+      margin-right: 8px;
+    }
+
+    .search-box-3d input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #0f172a;
+      padding: 8px 4px;
+      background: transparent;
+    }
+
+    .search-box-3d input::placeholder {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .search-clear-btn {
+      padding: 5px 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #64748b;
+      display: none;
+    }
+
+    .search-go-btn {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* Top Category Icon Strip (Flipkart Style) */
+    .top-icon-strip {
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-icon-strip::-webkit-scrollbar { display: none; }
+
+    .top-icon-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 7px 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .strip-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .strip-cat-btn.active,
+    .strip-cat-btn:hover {
+      background: #ffffff;
+      color: #1d4ed8;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Main Content Shell */
+    .main-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 14px 60px;
+    }
+
+    /* Disclosure Bar */
+    .disclosure-bar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-left: 4px solid #f59e0b;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 3D Hero Offer Banner Carousel */
+    .hero-carousel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-3d);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-default-hero {
+      padding: 26px 22px;
+      background: linear-gradient(125deg, #e11d48 0%, #7c3aed 48%, #2563eb 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-default-hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.45), transparent 70%);
+      top: -50px;
+      right: -30px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #facc15, #fb923c);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.25rem, 3.5vw, 1.95rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      max-width: 600px;
+    }
+
+    .hero-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.25) 70%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 22px 26px;
+      color: #ffffff;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .carousel-arrow.prev { left: 10px; }
+    .carousel-arrow.next { right: 10px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #facc15;
+    }
+
+    /* 3D Glass Card Container */
+    .glass-section {
+      background: var(--card-white);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-3d);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-title-bar {
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #2563eb, #ec4899);
+    }
+
+    /* 3D Category Cards (Screenshot 1 & 7 Style) */
+    .cat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .cat-card-3d {
+      background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .cat-card-3d:hover,
+    .cat-card-3d.active {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .cat-card-3d .cat-ico-wrap {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 7px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: inset 0 -3px 6px rgba(217, 119, 6, 0.2), 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .cat-card-3d.active .cat-ico-wrap {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .cat-card-3d .cat-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* Mobiles / Products by Price Pills */
+    .budget-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .budget-pill {
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .budget-pill:hover,
+    .budget-pill.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Two-Column Discovery: Featured Brands + Let's Find a Product for You! */
+    .discovery-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .discovery-split { grid-template-columns: 1fr; }
+    }
+
+    .brands-grid-3d {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
+    }
+
+    .brand-tile {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.84rem;
+      color: #1e293b;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s;
+    }
+
+    .brand-tile:hover,
+    .brand-tile.active {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(30, 58, 138, 0.28);
+    }
+
+    /* Price Range Finder (Screenshot 2 & 3 Style) */
+    .price-finder-box {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 60%, #ecfeff 100%);
+    }
+
+    .price-boxes-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price-field {
+      flex: 1;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .price-field span {
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .price-field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: transparent;
+    }
+
+    .slider-container {
+      margin-bottom: 14px;
+    }
+
+    .slider-container input[type="range"] {
+      width: 100%;
+      accent-color: #16a34a;
+      height: 7px;
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .orange-find-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.96rem;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .orange-find-btn:active { transform: scale(0.98); }
+
+    /* Catalog Toolbar */
+    .catalog-bar {
+      background: var(--card-white);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sec-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+      transition: all 0.2s;
+    }
+
+    .sec-pill.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .sort-view-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sort-dropdown {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .mode-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: #475569;
+    }
+
+    .mode-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Active Filter Chips */
+    .filter-chips-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .active-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+      color: #1e3a8a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .clear-all-link {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #dc2626;
+      text-decoration: underline;
+    }
+
+    /* Product Cards Grid & List */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prod-card-3d {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(226, 232, 240, 0.95);
+      box-shadow: var(--shadow-3d);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+
+    .prod-card-3d:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-3d-hover);
+    }
+
+    .products-list .prod-card-3d {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    @media (max-width: 720px) {
+      .products-list .prod-card-3d { flex-direction: column; }
+    }
+
+    /* Product Card Image Area with Golden Glow Halo (Screenshot 7 Style) */
+    .prod-img-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 52%, rgba(251, 191, 36, 0.22) 0%, rgba(59, 130, 246, 0.08) 52%, #f8fafc 100%);
+      padding: 18px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 215px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .products-list .prod-img-stage {
+      width: 250px;
+      min-width: 250px;
+      border-bottom: none;
+      border-right: 1px solid #f1f5f9;
+    }
+
+    @media (max-width: 720px) {
+      .products-list .prod-img-stage {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #f1f5f9;
+      }
+    }
+
+    .prod-img-stage img {
+      max-width: 100%;
+      max-height: 165px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.16));
+      transition: transform 0.25s;
+    }
+
+    .prod-card-3d:hover .prod-img-stage img {
+      transform: scale(1.04);
+    }
+
+    .discount-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.35);
+      z-index: 2;
+    }
+
+    .multi-img-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 3;
+    }
+
+    .prod-content {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prod-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .rating-pill {
+      background: #15803d;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .prod-name-link {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .prod-name-link:hover {
+      color: #2563eb;
+    }
+
+    /* Key Specs Highlight Boxes (RAM, Camera, Display, Battery, Processor) */
+    .spec-badges-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .spec-chip-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .spec-chip-box strong {
+      color: #2563eb;
+    }
+
+    /* Price Block: Discounted Price + Strikethrough MRP + % Off */
+    .price-display-block {
+      background: linear-gradient(90deg, #fefce8 0%, #fff7ed 100%);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .final-price {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .original-mrp {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .percent-off-tag {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #059669;
+    }
+
+    .card-actions-row {
+      display: grid;
+      grid-template-columns: auto 1fr 1.35fr;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .cmp-mini-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #334155;
+      background: #f8fafc;
+    }
+
+    .cmp-mini-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .details-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .amazon-buy-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.84rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Full Product Details Modal (Flipkart / Amazon Style Gallery + Highlights) */
+    .detail-gallery-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-gallery-wrap { grid-template-columns: 1fr; }
+    }
+
+    .main-stage-img {
+      background: radial-gradient(circle, #fef9c3 0%, #f8fafc 75%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .main-stage-img img {
+      max-width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+    }
+
+    .thumbs-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumb-item {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      padding: 4px;
+      background: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-item.active {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .thumb-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .highlights-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .highlight-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .highlight-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Empty State */
+    .empty-card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 42px 20px;
+      text-align: center;
+      border: 2px dashed #93c5fd;
+      max-width: 580px;
+      margin: 20px auto;
+      box-shadow: var(--shadow-3d);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1500;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-panel.wide { max-width: 1020px; }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    /* Admin Dashboard */
+    .admin-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .admin-tab.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+    }
+
+    .admin-sec { display: none; }
+    .admin-sec.active { display: block; }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .field-grp label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .field-grp input,
+    .field-grp select,
+    .field-grp textarea {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field-grp input:focus,
+    .field-grp select:focus,
+    .field-grp textarea:focus {
+      border-color: #2563eb;
+    }
+
+    .spec-boxes-admin {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .multi-img-preview-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-thumb-wrap {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      padding: 3px;
+    }
+
+    .preview-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .preview-thumb-wrap button {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .primary-gradient-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.84rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .sm-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .sm-edit { background: #dbeafe; color: #1d4ed8; }
+    .sm-del { background: #fee2e2; color: #b91c1c; }
+
+    /* Compare Tray */
+    .compare-float {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 1200;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .compare-float.show { display: flex; }
+
+    /* Footer */
+    .dark-footer {
+      position: relative;
+      z-index: 2;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 16px 22px;
+      margin-top: 30px;
+    }
+
+    .footer-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 780px) {
+      .footer-cols { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-cols { grid-template-columns: 1fr; }
+    }
+
+    .footer-cols h4 { color: #fff; font-size: 0.96rem; margin-bottom: 10px; }
+    .footer-cols p, .footer-cols li { font-size: 0.82rem; color: #94a3b8; margin-bottom: 6px; list-style: none; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Multicolour Animated Background Orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="top-header">
+    <div class="header-top-row">
+      <a href="#" class="brand-pill" onclick="resetAllFilters(); return false;">
+        <div class="brand-icon-3d">A2Z</div>
+        <div class="brand-name-wrap">
+          <h1 id="hdrTitle">A2ZPicks</h1>
+          <span id="hdrTagline">Discover Better Products. Make Smarter Choices.</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" onclick="openWishlistModal()">
+          ❤️ <span class="cnt" id="wishCnt">0</span>
+        </button>
+        <button type="button" class="hdr-btn" onclick="openCompareModal()">
+          ⚖️ <span class="cnt" id="cmpCnt">0</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-btn-admin" onclick="openAdminLogin()">
+          🔐 Admin
+        </button>
+      </div>
+    </div>
+
+    <div class="header-search-row">
+      <div class="search-box-3d">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="mainSearchInput" placeholder="Search for products, brands, RAM, camera..." oninput="onSearchChange()" onkeydown="if(event.key==='Enter') onSearchChange()" />
+        <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</button>
+        <button type="button" class="search-go-btn" onclick="onSearchChange()">Search</button>
+      </div>
+    </div>
+
+    <div class="top-icon-strip">
+      <div class="top-icon-strip-inner" id="topCatStrip"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-shell">
+
+    <div class="disclosure-bar">
+      <div>📢 <strong>Affiliate Disclosure:</strong> <span id="topDisclosure">As an Amazon Associate, A2ZPicks earns from qualifying purchases.</span></div>
+      <span style="color:#059669; font-weight:800;">✔ Verified Specs & Direct Deals</span>
+    </div>
+
+    <!-- Hero Offer Banner Carousel -->
+    <section class="hero-carousel">
+      <div class="carousel-track" id="carouselTrack"></div>
+      <button type="button" class="carousel-arrow prev" id="prevSlideBtn" onclick="shiftSlide(-1)">❮</button>
+      <button type="button" class="carousel-arrow next" id="nextSlideBtn" onclick="shiftSlide(1)">❯</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- What Are You Looking to Buy? -->
+    <section class="glass-section">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-title-bar"></span> What Are You Looking to Buy?</h2>
+        <span style="font-size:0.78rem; font-weight:700; color:#475569;">Tap any category or budget</span>
+      </div>
+      <div class="cat-cards-grid" id="categoryCardsGrid"></div>
+      <div class="budget-strip">
+        <span style="font-size:0.82rem; font-weight:800; color:#334155;">💰 Shop by Price:</span>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(0, 10000, this)">Under ₹10,000</button>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(0, 15000, this)">Under ₹15,000</button>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(0, 20000, this)">Under ₹20,000</button>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(0, 25000, this)">Under ₹25,000</button>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(0, 50000, this)">Under ₹50,000</button>
+        <button type="button" class="budget-pill" onclick="applyBudgetPill(50000, 99999999, this)">₹50,000+</button>
+      </div>
+    </section>
+
+    <!-- Featured Brands + Smart Price Range Finder -->
+    <section class="discovery-split">
+      <div class="glass-section" style="margin-bottom:0;">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-title-bar"></span> Featured Brands</h2>
+          <button type="button" class="sm-btn sm-edit" onclick="selectBrandFilter('ALL')">View All</button>
+        </div>
+        <div class="brands-grid-3d" id="brandsGrid"></div>
+      </div>
+
+      <div class="glass-section price-finder-box" style="margin-bottom:0;">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-title-bar"></span> Let's Find a Product for You!</h2>
+        </div>
+        <div class="price-boxes-row">
+          <div class="price-field">
+            <span>₹</span>
+            <input type="number" id="minPriceBox" value="0" min="0" step="500" oninput="onPriceInputBoxChange()" />
+          </div>
+          <span style="font-weight:800; color:#475569;">to</span>
+          <div class="price-field">
+            <span>₹</span>
+            <input type="number" id="maxPriceBox" value="150000" min="0" step="1000" oninput="onPriceInputBoxChange()" />
+          </div>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="maxPriceSlider" min="1000" max="150000" step="1000" value="150000" oninput="onPriceSliderChange()" />
+          <div class="slider-labels">
+            <span>₹0</span>
+            <span>₹50,000</span>
+            <span>₹1,00,000</span>
+            <span>₹1,50,000+</span>
+          </div>
+        </div>
+        <button type="button" class="orange-find-btn" onclick="triggerPriceSearch()">🔍 Find Products</button>
+      </div>
+    </section>
+
+    <!-- Product Showcase Controls -->
+    <section>
+      <div class="catalog-bar">
+        <div class="section-pills">
+          <button type="button" class="sec-pill active" onclick="selectSectionFilter('ALL', this)">All Picks</button>
+          <button type="button" class="sec-pill" onclick="selectSectionFilter('Latest', this)">🔥 Latest & Popular</button>
+          <button type="button" class="sec-pill" onclick="selectSectionFilter('Upcoming', this)">⏳ Upcoming</button>
+          <button type="button" class="sec-pill" onclick="selectSectionFilter('Featured', this)">⭐ Top Deals</button>
+        </div>
+        <div class="sort-view-group">
+          <select class="sort-dropdown" id="sortOrderSelect" onchange="renderCatalog()">
+            <option value="newest">Sort: Newest</option>
+            <option value="discount-desc">Discount: High to Low</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+          <button type="button" class="mode-btn active" id="btnGridView" onclick="switchCatalogView('grid')">⊞ Grid</button>
+          <button type="button" class="mode-btn" id="btnListView" onclick="switchCatalogView('list')">☰ List</button>
+        </div>
+      </div>
+
+      <div class="filter-chips-bar" id="activeChipsBar"></div>
+      <div id="catalogContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Floating Compare Tray -->
+  <div class="compare-float" id="compareFloatTray">
+    <span style="font-size:0.82rem; font-weight:800;">⚖️ <span id="floatCmpCount">0</span> Selected</span>
+    <button type="button" class="hero-cta-btn" style="padding:5px 13px; font-size:0.78rem;" onclick="openCompareModal()">Compare Now</button>
+    <button type="button" style="color:#94a3b8; font-size:0.78rem; font-weight:800;" onclick="clearCompareList()">Clear</button>
+  </div>
+
+  <!-- Dark Footer -->
+  <footer class="dark-footer">
+    <div class="footer-wrap">
+      <div class="footer-cols">
+        <div>
+          <h4 id="ftrTitle">A2ZPicks</h4>
+          <p id="ftrTagline">Discover Better Products. Make Smarter Choices.</p>
+          <p>Compare specs side-by-side, inspect real discounts, and shop top-rated tech deals on Amazon.</p>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul id="ftrCatList"></ul>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="openWishlistModal(); return false;">My Wishlist</a></li>
+            <li><a href="#" onclick="openCompareModal(); return false;">Compare Products</a></li>
+            <li><a href="#" onclick="openAdminLogin(); return false;">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="#" onclick="openPolicyModal('About Us'); return false;">About Us</a></li>
+            <li><a href="#" onclick="openPolicyModal('Privacy Policy'); return false;">Privacy Policy</a></li>
+            <li><a href="#" onclick="openPolicyModal('Affiliate Disclosure'); return false;">Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="ftrDisclosure">As an Amazon Associate, A2ZPicks earns from qualifying purchases.</p>
+        <p style="margin-top:4px;">© <span id="ftrYear"></span> A2ZPicks. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Product Details Modal (Opens when clicking product card or View Details) -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal-panel wide">
+      <div class="modal-top">
+        <h3 id="detailModalHeaderTitle" style="font-weight:900; font-size:1.05rem;">Product Details</h3>
+        <button type="button" class="close-x" onclick="closeModal('productDetailModal')">✕</button>
+      </div>
+      <div id="productDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal-panel wide">
+      <div class="modal-top">
+        <h3 style="font-weight:900;">⚖️ Side-by-Side Comparison</h3>
+        <button type="button" class="close-x" onclick="closeModal('compareModal')">✕</button>
+      </div>
+      <div id="compareModalBody" style="overflow-x:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 style="font-weight:900;">❤️ Saved Wishlist</h3>
+        <button type="button" class="close-x" onclick="closeModal('wishlistModal')">✕</button>
+      </div>
+      <div id="wishlistModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Policy Info Modal -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="policyModalTitle" style="font-weight:900;">Info</h3>
+        <button type="button" class="close-x" onclick="closeModal('policyModal')">✕</button>
+      </div>
+      <p id="policyModalText" style="font-size:0.92rem; color:#475569; line-height:1.7;"></p>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-panel" style="max-width:400px;">
+      <div class="modal-top">
+        <h3 style="font-weight:900;">🔐 Admin Login</h3>
+        <button type="button" class="close-x" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:#475569; margin-bottom:12px;">Enter Admin PIN (Default: <strong>1234</strong>)</p>
+      <div class="field-grp">
+        <label>Password / PIN</label>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') checkAdminPin()" />
+      </div>
+      <p id="adminPinErr" style="color:#dc2626; font-size:0.8rem; font-weight:800; margin-bottom:10px; display:none;">Incorrect PIN!</p>
+      <button type="button" class="primary-gradient-btn" style="width:100%;" onclick="checkAdminPin()">Unlock Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Full Admin Control Dashboard -->
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="modal-panel wide">
+      <div class="modal-top">
+        <div>
+          <h3 style="font-weight:900;">⚙️ A2ZPicks Admin Control Center</h3>
+          <span style="font-size:0.76rem; color:#059669; font-weight:800;">● Auto-saved in localStorage</span>
+        </div>
+        <button type="button" class="close-x" onclick="closeModal('adminDashboardModal')">✕</button>
+      </div>
+
+      <div class="admin-nav-tabs">
+        <button type="button" class="admin-tab active" onclick="switchAdminSection('admSecProducts', this)">📦 Manage Products</button>
+        <button type="button" class="admin-tab" onclick="switchAdminSection('admSecBanners', this)">🖼️ Special Offer Banners</button>
+        <button type="button" class="admin-tab" onclick="switchAdminSection('admSecCatsBrands', this)">🏷️ Categories & Brands</button>
+        <button type="button" class="admin-tab" onclick="switchAdminSection('admSecBackup', this)">🔧 Settings & JSON Backup</button>
+      </div>
+
+      <!-- TAB 1: Manage Products -->
+      <div class="admin-sec active" id="admSecProducts">
+        <h4 id="prodFormTitle" style="margin-bottom:10px;">Add New Product</h4>
+        <input type="hidden" id="editingProdId" value="" />
+
+        <div class="grid-form">
+          <div class="field-grp">
+            <label>Product Title *</label>
+            <input type="text" id="inProdTitle" placeholder="e.g. Samsung Galaxy S25 Ultra 5G" />
+          </div>
+          <div class="field-grp">
+            <label>Category *</label>
+            <select id="inProdCategory"></select>
+          </div>
+          <div class="field-grp">
+            <label>Brand *</label>
+            <select id="inProdBrand"></select>
+          </div>
+        </div>
+
+        <div class="grid-form">
+          <div class="field-grp">
+            <label>Original Price / MRP (₹) *</label>
+            <input type="number" id="inProdMrp" placeholder="e.g. 129999" />
+          </div>
+          <div class="field-grp">
+            <label>Discounted Deal Price (₹) *</label>
+            <input type="number" id="inProdPrice" placeholder="e.g. 104999" />
+          </div>
+          <div class="field-grp">
+            <label>Star Rating (1.0 - 5.0)</label>
+            <input type="number" id="inProdRating" step="0.1" min="1" max="5" value="4.5" />
+          </div>
+          <div class="field-grp">
+            <label>Section Tag</label>
+            <select id="inProdSection">
+              <option value="Latest">Latest</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Featured">Featured</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dedicated Important Spec Boxes (RAM, Storage, Camera, Battery, Display, Processor) -->
+        <div class="spec-boxes-admin">
+          <h4 style="font-size:0.88rem; color:#1e3a8a; margin-bottom:10px;">✨ Important Spec Boxes (Displayed cleanly as highlight badges on product card)</h4>
+          <div class="grid-form">
+            <div class="field-grp">
+              <label>🧠 RAM & Storage</label>
+              <input type="text" id="inSpecRam" placeholder="e.g. 12 GB RAM | 256 GB ROM" />
+            </div>
+            <div class="field-grp">
+              <label>📷 Rear & Front Camera</label>
+              <input type="text" id="inSpecCamera" placeholder="e.g. 200MP + 50MP | 12MP Front" />
+            </div>
+            <div class="field-grp">
+              <label>⚡ Processor / Chipset</label>
+              <input type="text" id="inSpecProcessor" placeholder="e.g. Snapdragon 8 Elite" />
+            </div>
+            <div class="field-grp">
+              <label>📱 Display</label>
+              <input type="text" id="inSpecDisplay" placeholder="e.g. 6.9-inch 120Hz AMOLED" />
+            </div>
+            <div class="field-grp">
+              <label>🔋 Battery & Charging</label>
+              <input type="text" id="inSpecBattery" placeholder="e.g. 5000mAh | 45W Fast Charge" />
+            </div>
+            <div class="field-grp">
+              <label>🛡️ OS / Warranty / Extra</label>
+              <input type="text" id="inSpecExtra" placeholder="e.g. Android 16 | IP68 Waterproof" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiple Product Images Upload & URLs -->
+        <div class="spec-boxes-admin" style="background:#fefce8; border-color:#fde68a;">
+          <h4 style="font-size:0.88rem; color:#92400e; margin-bottom:8px;">📸 Product Images (Add Multiple Images like Amazon Gallery)</h4>
+          <div class="grid-form">
+            <div class="field-grp">
+              <label>Select Multiple Images from Phone / PC at Once</label>
+              <input type="file" id="inMultiFiles" accept="image/*" multiple onchange="handleMultipleImagesUpload(this)" />
+            </div>
+            <div class="field-grp">
+              <label>Or Paste Image URLs (One URL per line)</label>
+              <textarea id="inMultiUrls" rows="2" placeholder="https://image1.jpg&#10;https://image2.jpg" oninput="syncUrlTextareaToGallery()"></textarea>
+            </div>
+          </div>
+          <div class="multi-img-preview-list" id="adminMultiImgPreview"></div>
+        </div>
+
+        <div class="field-grp">
+          <label>Amazon Affiliate Link (amzn.to or amazon.in) *</label>
+          <input type="url" id="inProdAffLink" placeholder="https://www.amazon.in/dp/...?tag=yourtag-21" />
+        </div>
+
+        <div class="field-grp">
+          <label>Full Product Description & Additional Specs (Shown when visitor clicks product)</label>
+          <textarea id="inProdFullDesc" rows="4" placeholder="Paste full Amazon product description, box contents, bank offers, warranty details, or extra specifications here..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="primary-gradient-btn" onclick="saveProductEntry()">💾 Save Product</button>
+          <button type="button" class="sm-btn" style="background:#e2e8f0; color:#0f172a; padding:10px 16px;" onclick="clearProductForm()">Clear Form</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Brand / Category</th>
+              <th>Price & Discount</th>
+              <th>Images</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2: Banners -->
+      <div class="admin-sec" id="admSecBanners">
+        <h4 style="margin-bottom:10px;">Add Special Offer Banner</h4>
+        <div class="grid-form">
+          <div class="field-grp">
+            <label>Offer Badge</label>
+            <input type="text" id="inBanBadge" placeholder="e.g. MEGA TECH SALE" />
+          </div>
+          <div class="field-grp">
+            <label>Banner Headline</label>
+            <input type="text" id="inBanTitle" placeholder="e.g. Up to 50% Off Top Smartphones" />
+          </div>
+        </div>
+        <div class="grid-form">
+          <div class="field-grp">
+            <label>Banner Image URL</label>
+            <input type="url" id="inBanUrl" placeholder="https://..." />
+          </div>
+          <div class="field-grp">
+            <label>Or Upload Banner Image</label>
+            <input type="file" accept="image/*" onchange="uploadSingleBannerImg(this)" />
+          </div>
+        </div>
+        <div class="field-grp">
+          <label>Amazon Affiliate Link</label>
+          <input type="url" id="inBanLink" placeholder="https://amzn.to/..." />
+        </div>
+        <button type="button" class="primary-gradient-btn" onclick="publishBanner()">+ Add Banner</button>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Banner</th>
+              <th>Title</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminBannersBody"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: Categories & Brands -->
+      <div class="admin-sec" id="admSecCatsBrands">
+        <div class="grid-form">
+          <div style="background:#f8fafc; padding:14px; border-radius:14px; border:1px solid #e2e8f0;">
+            <h4 style="margin-bottom:8px;">Categories</h4>
+            <div class="grid-form" style="grid-template-columns: 70px 1fr;">
+              <div class="field-grp"><label>Icon</label><input type="text" id="inNewCatIco" value="📱" /></div>
+              <div class="field-grp"><label>Name</label><input type="text" id="inNewCatName" placeholder="e.g. Smartwatches" /></div>
+            </div>
+            <button type="button" class="primary-gradient-btn" style="padding:8px 14px; font-size:0.82rem;" onclick="addNewCategory()">+ Add Category</button>
+            <div id="adminCatsChips" style="display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;"></div>
+          </div>
+
+          <div style="background:#f8fafc; padding:14px; border-radius:14px; border:1px solid #e2e8f0;">
+            <h4 style="margin-bottom:8px;">Featured Brands</h4>
+            <div class="field-grp"><label>Brand Name</label><input type="text" id="inNewBrandName" placeholder="e.g. Realme" /></div>
+            <button type="button" class="primary-gradient-btn" style="padding:8px 14px; font-size:0.82rem;" onclick="addNewBrand()">+ Add Brand</button>
+            <div id="adminBrandsChips" style="display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Settings & JSON Backup -->
+      <div class="admin-sec" id="admSecBackup">
+        <div class="grid-form">
+          <div class="field-grp"><label>Site Title</label><input type="text" id="setSiteTitle" /></div>
+          <div class="field-grp"><label>Site Tagline</label><input type="text" id="setSiteTagline" /></div>
+        </div>
+        <div class="field-grp"><label>Affiliate Disclosure Text</label><input type="text" id="setSiteDisclosure" /></div>
+        <div class="field-grp" style="max-width:260px;"><label>Admin PIN</label><input type="text" id="setAdminPin" /></div>
+        <button type="button" class="primary-gradient-btn" onclick="saveSiteSettings()">💾 Save Settings</button>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid #e2e8f0;" />
+        <h4 style="margin-bottom:8px;">Backup & Restore (.json)</h4>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="hero-cta-btn" onclick="downloadJsonBackup()">⬇️ Export Backup (.json)</button>
+          <label class="primary-gradient-btn" style="cursor:pointer;">
+            ⬆️ Import Backup (.json)
+            <input type="file" accept=".json" style="display:none;" onchange="restoreJsonBackup(this)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "a2zpicks_v2_store";
+
+    const INITIAL_DATA = {
+      settings: {
+        title: "A2ZPicks",
+        tagline: "Discover Better Products. Make Smarter Choices.",
+        disclosure: "As an Amazon Associate, A2ZPicks earns from qualifying purchases.",
+        adminPin: "1234"
+      },
+      categories: [
+        { id: "c1", name: "Mobiles", icon: "📱" },
+        { id: "c2", name: "Laptops", icon: "💻" },
+        { id: "c3", name: "Tablets", icon: "📟" },
+        { id: "c4", name: "TVs", icon: "📺" },
+        { id: "c5", name: "Audio & Earphones", icon: "🎧" },
+        { id: "c6", name: "Accessories", icon: "⌚" }
+      ],
+      brands: ["Samsung", "Motorola", "Vivo", "OnePlus", "iQOO", "Apple", "ASUS"],
+      banners: [],
+      products: []
+    };
+
+    let state = loadStore();
+    let wishlist = JSON.parse(localStorage.getItem("a2zpicks_v2_wish") || "[]");
+    let compareList = [];
+    let activeSlide = 0;
+    let autoSlideTimer = null;
+    let tempProductImages = [];
+
+    // Filter state (always normalized safely)
+    let activeFilters = {
+      query: "",
+      category: "ALL",
+      brand: "ALL",
+      section: "ALL",
+      minPrice: 0,
+      maxPrice: 99999999,
+      priceLabel: ""
+    };
+    let catalogView = "grid";
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            settings: { ...INITIAL_DATA.settings, ...(parsed.settings || {}) },
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : INITIAL_DATA.categories,
+            brands: Array.isArray(parsed.brands) && parsed.brands.length ? parsed.brands : INITIAL_DATA.brands,
+            banners: Array.isArray(parsed.banners) ? parsed.banners : [],
+            products: Array.isArray(parsed.products) ? parsed.products : []
+          };
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function persistStore() {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert("Storage limit warning: Try uploading slightly smaller compressed images or paste image URLs.");
+      }
+      renderEverything();
+    }
+
+    function norm(str) {
+      return String(str || "").trim().toLowerCase();
+    }
+
+    function formatRupees(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    function calcDiscountPercent(mrp, price) {
+      const m = Number(mrp) || 0;
+      const p = Number(price) || 0;
+      if (m <= p || m <= 0) return 0;
+      return Math.round(((m - p) / m) * 100);
+    }
+
+    function renderEverything() {
+      document.title = `${state.settings.title} - ${state.settings.tagline}`;
+      document.getElementById("hdrTitle").textContent = state.settings.title;
+      document.getElementById("hdrTagline").textContent = state.settings.tagline;
+      document.getElementById("ftrTitle").textContent = state.settings.title;
+      document.getElementById("ftrTagline").textContent = state.settings.tagline;
+      document.getElementById("topDisclosure").textContent = state.settings.disclosure;
+      document.getElementById("ftrDisclosure").textContent = state.settings.disclosure;
+      document.getElementById("ftrYear").textContent = new Date().getFullYear();
+
+      renderHeroCarousel();
+      renderCategoriesUI();
+      renderBrandsUI();
+      renderActiveChips();
+      renderCatalog();
+      refreshBadges();
+    }
+
+    /* Carousel */
+    function renderHeroCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const dots = document.getElementById("carouselDots");
+      const prev = document.getElementById("prevSlideBtn");
+      const next = document.getElementById("nextSlideBtn");
+
+      if (!state.banners.length) {
+        track.innerHTML = `
+          <div class="carousel-slide">
+            <div class="carousel-default-hero">
+              <span class="hero-badge">🔥 TOP DEALS & TECH DISCOVERY</span>
+              <h2 class="hero-title">Compare Real Specs & Grab Exclusive Amazon Discounts</h2>
+              <p style="font-size:0.88rem; opacity:0.95; max-width:540px; margin-bottom:12px;">Filter by category, brand, or exact budget—tap any product to view full image gallery & specifications.</p>
+              <button type="button" class="hero-cta-btn" onclick="openAdminLogin()">+ Admin: Add Offer Banner</button>
+            </div>
+          </div>
+        `;
+        dots.innerHTML = "";
+        prev.style.display = "none";
+        next.style.display = "none";
+        return;
+      }
+
+      prev.style.display = state.banners.length > 1 ? "flex" : "none";
+      next.style.display = state.banners.length > 1 ? "flex" : "none";
+
+      track.innerHTML = state.banners.map((b) => `
+        <div class="carousel-slide">
+          ${b.image ? `<img src="${b.image}" alt="${escHtml(b.title)}" />` : ""}
+          <div class="carousel-overlay" style="${!b.image ? 'position:relative; width:100%; background:linear-gradient(125deg,#e11d48,#7c3aed,#2563eb);' : ''}">
+            ${b.badge ? `<span class="hero-badge">${escHtml(b.badge)}</span>` : ""}
+            ${b.title ? `<h2 class="hero-title">${escHtml(b.title)}</h2>` : ""}
+            ${b.link ? `<a href="${escHtml(b.link)}" target="_blank" rel="nofollow sponsored" class="hero-cta-btn">Shop Deal on Amazon ↗</a>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = state.banners.map((_, i) => `
+        <button type="button" class="carousel-dot ${i === activeSlide ? 'active' : ''}" onclick="goSlide(${i})"></button>
+      `).join("");
+
+      if (activeSlide >= state.banners.length) activeSlide = 0;
+      track.style.transform = `translateX(-${activeSlide * 100}%)`;
+
+      clearInterval(autoSlideTimer);
+      if (state.banners.length > 1) {
+        autoSlideTimer = setInterval(() => shiftSlide(1), 5000);
+      }
+    }
+
+    function shiftSlide(delta) {
+      if (!state.banners.length) return;
+      activeSlide = (activeSlide + delta + state.banners.length) % state.banners.length;
+      renderHeroCarousel();
+    }
+
+    function goSlide(idx) {
+      activeSlide = idx;
+      renderHeroCarousel();
+    }
+
+    /* Categories & Brands Rendering */
+    function renderCategoriesUI() {
+      const strip = document.getElementById("topCatStrip");
+      const grid = document.getElementById("categoryCardsGrid");
+      const ftr = document.getElementById("ftrCatList");
+
+      strip.innerHTML = `
+        <button type="button" class="strip-cat-btn ${activeFilters.category === 'ALL' ? 'active' : ''}" onclick="selectCategoryFilter('ALL')">🌟 All</button>
+        ${state.categories.map((c) => `
+          <button type="button" class="strip-cat-btn ${norm(activeFilters.category) === norm(c.name) ? 'active' : ''}" onclick="selectCategoryFilter('${escAttr(c.name)}')">
+            ${c.icon} ${escHtml(c.name)}
+          </button>
+        `).join("")}
+      `;
+
+      grid.innerHTML = state.categories.map((c) => `
+        <div class="cat-card-3d ${norm(activeFilters.category) === norm(c.name) ? 'active' : ''}" onclick="selectCategoryFilter('${escAttr(c.name)}')">
+          <div class="cat-ico-wrap">${c.icon || "📦"}</div>
+          <div class="cat-lbl">${escHtml(c.name)}</div>
+        </div>
+      `).join("");
+
+      ftr.innerHTML = state.categories.map((c) => `
+        <li><a href="#" onclick="selectCategoryFilter('${escAttr(c.name)}'); window.scrollTo({top:0, behavior:'smooth'}); return false;">${escHtml(c.name)}</a></li>
+      `).join("");
+    }
+
+    function renderBrandsUI() {
+      const grid = document.getElementById("brandsGrid");
+      grid.innerHTML = state.brands.map((b) => `
+        <div class="brand-tile ${norm(activeFilters.brand) === norm(b) ? 'active' : ''}" onclick="selectBrandFilter('${escAttr(b)}')">
+          ${escHtml(b)}
+        </div>
+      `).join("");
+    }
+
+    /* Interactive Filters (Fixed & Normalized) */
+    function onSearchChange() {
+      const input = document.getElementById("mainSearchInput");
+      activeFilters.query = norm(input.value);
+      document.getElementById("searchClearBtn").style.display = input.value ? "block" : "none";
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function clearSearchInput() {
+      document.getElementById("mainSearchInput").value = "";
+      onSearchChange();
+    }
+
+    function selectCategoryFilter(catName) {
+      if (catName === "ALL" || norm(activeFilters.category) === norm(catName)) {
+        activeFilters.category = "ALL";
+      } else {
+        activeFilters.category = catName;
+      }
+      renderCategoriesUI();
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function selectBrandFilter(brandName) {
+      if (brandName === "ALL" || norm(activeFilters.brand) === norm(brandName)) {
+        activeFilters.brand = "ALL";
+      } else {
+        activeFilters.brand = brandName;
+      }
+      renderBrandsUI();
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function selectSectionFilter(sec, btn) {
+      activeFilters.section = sec;
+      document.querySelectorAll(".sec-pill").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function applyBudgetPill(minP, maxP, btn) {
+      const wasActive = btn.classList.contains("active");
+      document.querySelectorAll(".budget-pill").forEach((el) => el.classList.remove("active"));
+      if (wasActive) {
+        activeFilters.minPrice = 0;
+        activeFilters.maxPrice = 99999999;
+        activeFilters.priceLabel = "";
+      } else {
+        btn.classList.add("active");
+        activeFilters.minPrice = Number(minP);
+        activeFilters.maxPrice = Number(maxP);
+        activeFilters.priceLabel = btn.textContent;
+        document.getElementById("minPriceBox").value = minP;
+        document.getElementById("maxPriceBox").value = maxP > 150000 ? 150000 : maxP;
+        document.getElementById("maxPriceSlider").value = maxP > 150000 ? 150000 : maxP;
+      }
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function onPriceSliderChange() {
+      const val = Number(document.getElementById("maxPriceSlider").value) || 150000;
+      document.getElementById("maxPriceBox").value = val;
+    }
+
+    function onPriceInputBoxChange() {
+      const maxVal = Number(document.getElementById("maxPriceBox").value) || 150000;
+      document.getElementById("maxPriceSlider").value = Math.min(Math.max(maxVal, 1000), 150000);
+    }
+
+    function triggerPriceSearch() {
+      document.querySelectorAll(".budget-pill").forEach((el) => el.classList.remove("active"));
+      const minVal = Number(document.getElementById("minPriceBox").value) || 0;
+      const maxRaw = Number(document.getElementById("maxPriceBox").value);
+      const maxVal = (!maxRaw || maxRaw >= 150000) ? 99999999 : maxRaw;
+
+      activeFilters.minPrice = minVal;
+      activeFilters.maxPrice = maxVal;
+      activeFilters.priceLabel = `${formatRupees(minVal)} - ${maxVal >= 99999999 ? '₹1,50,000+' : formatRupees(maxVal)}`;
+      renderActiveChips();
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      activeFilters = {
+        query: "",
+        category: "ALL",
+        brand: "ALL",
+        section: "ALL",
+        minPrice: 0,
+        maxPrice: 99999999,
+        priceLabel: ""
+      };
+      document.getElementById("mainSearchInput").value = "";
+      document.getElementById("searchClearBtn").style.display = "none";
+      document.getElementById("minPriceBox").value = 0;
+      document.getElementById("maxPriceBox").value = 150000;
+      document.getElementById("maxPriceSlider").value = 150000;
+      document.querySelectorAll(".budget-pill").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".sec-pill").forEach((el, i) => el.classList.toggle("active", i === 0));
+      renderEverything();
+    }
+
+    function renderActiveChips() {
+      const bar = document.getElementById("activeChipsBar");
+      const list = [];
+      if (activeFilters.query) list.push(`Search: "${escHtml(activeFilters.query)}"`);
+      if (activeFilters.category !== "ALL") list.push(`Category: ${escHtml(activeFilters.category)}`);
+      if (activeFilters.brand !== "ALL") list.push(`Brand: ${escHtml(activeFilters.brand)}`);
+      if (activeFilters.section !== "ALL") list.push(`Section: ${escHtml(activeFilters.section)}`);
+      if (activeFilters.priceLabel) list.push(`Budget: ${escHtml(activeFilters.priceLabel)}`);
+
+      if (!list.length) {
+        bar.innerHTML = "";
+        return;
+      }
+
+      bar.innerHTML = list.map((txt) => `<span class="active-chip">${txt}</span>`).join("") +
+        `<button type="button" class="clear-all-link" onclick="resetAllFilters()">Clear All Filters</button>`;
+    }
+
+    function switchCatalogView(mode) {
+      catalogView = mode;
+      document.getElementById("btnGridView").classList.toggle("active", mode === "grid");
+      document.getElementById("btnListView").classList.toggle("active", mode === "list");
+      renderCatalog();
+    }
+
+    /* Catalog Rendering */
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+
+      if (!state.products.length) {
+        container.innerHTML = `
+          <div class="empty-card">
+            <div style="font-size:3rem; margin-bottom:10px;">🛍️</div>
+            <h3 style="font-size:1.3rem; font-weight:900; margin-bottom:6px;">Your Store is Ready!</h3>
+            <p style="font-size:0.9rem; color:#475569; margin-bottom:18px;">No products added yet. Open the Admin Panel to add phones, laptops, deals, and multiple product images.</p>
+            <button type="button" class="primary-gradient-btn" onclick="openAdminLogin()">🔐 Open Admin Panel</button>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = state.products.filter((p) => {
+        const pPrice = Number(p.price) || 0;
+        if (activeFilters.category !== "ALL" && norm(p.category) !== norm(activeFilters.category)) return false;
+        if (activeFilters.brand !== "ALL" && norm(p.brand) !== norm(activeFilters.brand)) return false;
+        if (activeFilters.section !== "ALL" && norm(p.section) !== norm(activeFilters.section)) return false;
+        if (pPrice < activeFilters.minPrice || pPrice > activeFilters.maxPrice) return false;
+
+        if (activeFilters.query) {
+          const specsText = p.specs ? Object.values(p.specs).join(" ") : "";
+          const searchable = norm(`${p.title} ${p.brand} ${p.category} ${specsText} ${p.fullDescription || ""}`);
+          if (!searchable.includes(activeFilters.query)) return false;
+        }
+        return true;
+      });
+
+      const sortBy = document.getElementById("sortOrderSelect").value;
+      filtered.sort((a, b) => {
+        if (sortBy === "discount-desc") return calcDiscountPercent(b.mrp, b.price) - calcDiscountPercent(a.mrp, a.price);
+        if (sortBy === "price-asc") return Number(a.price) - Number(b.price);
+        if (sortBy === "price-desc") return Number(b.price) - Number(a.price);
+        if (sortBy === "rating-desc") return Number(b.rating) - Number(a.rating);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-card">
+            <div style="font-size:2.6rem; margin-bottom:8px;">🔎</div>
+            <h3 style="font-size:1.18rem; font-weight:900; margin-bottom:6px;">No Products Match Your Filter</h3>
+            <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">Try another brand, category, or reset filters to view all items.</p>
+            <button type="button" class="primary-gradient-btn" onclick="resetAllFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="${catalogView === 'list' ? 'products-list' : 'products-grid'}">
+          ${filtered.map((p) => buildProductCard(p)).join("")}
+        </div>
+      `;
+    }
+
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images;
+      if (p.image) return [p.image];
+      return ["data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='160'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='14'>No Image</text></svg>"];
+    }
+
+    function buildProductCard(p) {
+      const imgs = getProductImages(p);
+      const discPct = calcDiscountPercent(p.mrp, p.price);
+      const isWished = wishlist.includes(p.id);
+      const isCmp = compareList.includes(p.id);
+      const specs = p.specs || {};
+
+      // Only show important points on the card
+      const keyBadges = [];
+      if (specs.ram) keyBadges.push(`<span class="spec-chip-box">🧠 <strong>RAM:</strong> ${escHtml(specs.ram)}</span>`);
+      if (specs.camera) keyBadges.push(`<span class="spec-chip-box">📷 <strong>Cam:</strong> ${escHtml(specs.camera)}</span>`);
+      if (specs.processor) keyBadges.push(`<span class="spec-chip-box">⚡ ${escHtml(specs.processor)}</span>`);
+      if (specs.display) keyBadges.push(`<span class="spec-chip-box">📱 ${escHtml(specs.display)}</span>`);
+      if (specs.battery) keyBadges.push(`<span class="spec-chip-box">🔋 ${escHtml(specs.battery)}</span>`);
+
+      return `
+        <article class="prod-card-3d">
+          <div class="prod-img-stage" onclick="openProductDetails('${p.id}')">
+            ${discPct > 0 ? `<span class="discount-ribbon">↓ ${discPct}% OFF</span>` : ""}
+            <button type="button" class="wish-btn" onclick="event.stopPropagation(); toggleWish('${p.id}')">
+              ${isWished ? "❤️" : "🤍"}
+            </button>
+            <img src="${imgs[0]}" alt="${escHtml(p.title)}" loading="lazy" />
+            ${imgs.length > 1 ? `<span class="multi-img-badge">📸 ${imgs.length} Photos</span>` : ""}
+          </div>
+
+          <div class="prod-content">
+            <div>
+              <div class="prod-top-meta">
+                <span class="brand-tag">${escHtml(p.brand)} • ${escHtml(p.category)}</span>
+                <span class="rating-pill">${Number(p.rating || 4.5).toFixed(1)} ★</span>
+              </div>
+
+              <h3 class="prod-name-link" onclick="openProductDetails('${p.id}')">${escHtml(p.title)}</h3>
+
+              ${keyBadges.length ? `<div class="spec-badges-grid">${keyBadges.join("")}</div>` : ""}
+            </div>
+
+            <div>
+              <div class="price-display-block">
+                <span class="final-price">${formatRupees(p.price)}</span>
+                ${Number(p.mrp) > Number(p.price) ? `<span class="original-mrp">${formatRupees(p.mrp)}</span>` : ""}
+                ${discPct > 0 ? `<span class="percent-off-tag">${discPct}% off</span>` : ""}
+              </div>
+
+              <div class="card-actions-row">
+                <button type="button" class="cmp-mini-btn ${isCmp ? 'active' : ''}" onclick="toggleCmp('${p.id}')">
+                  ${isCmp ? "✓" : "+"} Cmp
+                </button>
+                <button type="button" class="details-btn" onclick="openProductDetails('${p.id}')">
+                  View Details
+                </button>
+                <a href="${escHtml(p.affiliateLink || '#')}" target="_blank" rel="nofollow sponsored" class="amazon-buy-btn">
+                  Buy on Amazon ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Full Product Details Modal (Click Product -> All Photos + All Details) */
+    function openProductDetails(prodId) {
+      const p = state.products.find((item) => item.id === prodId);
+      if (!p) return;
+      const imgs = getProductImages(p);
+      const discPct = calcDiscountPercent(p.mrp, p.price);
+      const specs = p.specs || {};
+
+      document.getElementById("detailModalHeaderTitle").textContent = `${p.brand} • ${p.category}`;
+
+      const highlightRows = [
+        { icon: "🧠", label: "RAM & Storage", val: specs.ram },
+        { icon: "📷", label: "Camera System", val: specs.camera },
+        { icon: "⚡", label: "Processor", val: specs.processor },
+        { icon: "📱", label: "Display", val: specs.display },
+        { icon: "🔋", label: "Battery & Charging", val: specs.battery },
+        { icon: "🛡️", label: "OS & Extra Features", val: specs.extra }
+      ].filter((r) => r.val && r.val.trim().length > 0);
+
+      document.getElementById("productDetailBody").innerHTML = `
+        <div class="detail-gallery-wrap">
+          <div>
+            <div class="main-stage-img">
+              <img id="detailActiveImg" src="${imgs[0]}" alt="${escHtml(p.title)}" />
+            </div>
+            ${imgs.length > 1 ? `
+              <div class="thumbs-strip">
+                ${imgs.map((src, idx) => `
+                  <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="switchDetailPhoto('${src}', this)">
+                    <img src="${src}" alt="Thumb ${idx + 1}" />
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="brand-tag">${escHtml(p.brand)}</span>
+              <span class="rating-pill">${Number(p.rating || 4.5).toFixed(1)} ★</span>
+              ${discPct > 0 ? `<span class="discount-ribbon" style="position:static;">${discPct}% OFF</span>` : ""}
+            </div>
+
+            <h2 style="font-size:1.35rem; font-weight:900; color:#0f172a; line-height:1.3; margin-bottom:12px;">${escHtml(p.title)}</h2>
+
+            <div class="price-display-block" style="padding:12px 14px; margin-bottom:14px;">
+              <span class="final-price" style="font-size:1.65rem;">${formatRupees(p.price)}</span>
+              ${Number(p.mrp) > Number(p.price) ? `<span class="original-mrp" style="font-size:1rem;">${formatRupees(p.mrp)}</span>` : ""}
+              ${discPct > 0 ? `<span class="percent-off-tag" style="font-size:0.95rem;">Save ${formatRupees(Number(p.mrp) - Number(p.price))} (${discPct}% off)</span>` : ""}
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+              <a href="${escHtml(p.affiliateLink || '#')}" target="_blank" rel="nofollow sponsored" class="amazon-buy-btn" style="flex:1; padding:13px 20px; font-size:0.98rem;">
+                🛒 Buy Now on Amazon ↗
+              </a>
+              <button type="button" class="details-btn" style="padding:13px 16px;" onclick="toggleWish('${p.id}'); openProductDetails('${p.id}');">
+                ${wishlist.includes(p.id) ? "❤️ Wishlisted" : "🤍 Wishlist"}
+              </button>
+            </div>
+
+            ${highlightRows.length ? `
+              <h4 style="font-size:0.95rem; font-weight:900; color:#0f172a; margin-bottom:8px;">Product Highlights</h4>
+              <div class="highlights-list">
+                ${highlightRows.map((r) => `
+                  <div class="highlight-row">
+                    <div class="highlight-ico">${r.icon}</div>
+                    <div>
+                      <div style="font-size:0.74rem; font-weight:700; color:#64748b;">${r.label}</div>
+                      <div style="font-size:0.9rem; font-weight:800; color:#0f172a;">${escHtml(r.val)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            ${p.fullDescription ? `
+              <div style="margin-top:14px; border-top:1.5px solid #e2e8f0; padding-top:12px;">
+                <h4 style="font-size:0.95rem; font-weight:900; margin-bottom:6px;">All Product Details & Description</h4>
+                <div style="font-size:0.88rem; color:#334155; white-space:pre-line; line-height:1.65; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #e2e8f0;">${escHtml(p.fullDescription)}</div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      openModal("productDetailModal");
+    }
+
+    function switchDetailPhoto(src, thumbEl) {
+      document.getElementById("detailActiveImg").src = src;
+      document.querySelectorAll(".thumb-item").forEach((el) => el.classList.remove("active"));
+      thumbEl.classList.add("active");
+    }
+
+    /* Wishlist & Compare */
+    function toggleWish(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter((x) => x !== id);
+      } else {
+        wishlist.push(id);
+      }
+      localStorage.setItem("a2zpicks_v2_wish", JSON.stringify(wishlist));
+      refreshBadges();
+      renderCatalog();
+    }
+
+    function toggleCmp(id) {
+      if (compareList.includes(id)) {
+        compareList = compareList.filter((x) => x !== id);
+      } else {
+        if (compareList.length >= 3) {
+          alert("Select up to 3 products to compare.");
+          return;
+        }
+        compareList.push(id);
+      }
+      refreshBadges();
+      renderCatalog();
+    }
+
+    function clearCompareList() {
+      compareList = [];
+      refreshBadges();
+      renderCatalog();
+    }
+
+    function refreshBadges() {
+      document.getElementById("wishCnt").textContent = wishlist.length;
+      document.getElementById("cmpCnt").textContent = compareList.length;
+      document.getElementById("floatCmpCount").textContent = compareList.length;
+      document.getElementById("compareFloatTray").classList.toggle("show", compareList.length > 0);
+    }
+
+    function openCompareModal() {
+      const items = compareList.map((id) => state.products.find((p) => p.id === id)).filter(Boolean);
+      const body = document.getElementById("compareModalBody");
+      if (!items.length) {
+        body.innerHTML = `<p style="text-align:center; padding:24px; color:#475569;">Tap <strong>+ Cmp</strong> on 2 or 3 products to compare them side by side.</p>`;
+        openModal("compareModal");
+        return;
+      }
+      body.innerHTML = `
+        <table class="data-table" style="border:1px solid #e2e8f0;">
+          <tr>
+            <th>Feature</th>
+            ${items.map((p) => `<td style="text-align:center;"><img src="${getProductImages(p)[0]}" style="width:95px; height:95px; object-fit:contain;" /><div style="font-weight:800; margin-top:6px;">${escHtml(p.title)}</div></td>`).join("")}
+          </tr>
+          <tr>
+            <th>Deal Price</th>
+            ${items.map((p) => `<td style="text-align:center; font-weight:900; color:#059669; font-size:1.1rem;">${formatRupees(p.price)} <small style="color:#64748b; text-decoration:line-through;">${formatRupees(p.mrp)}</small></td>`).join("")}
+          </tr>
+          <tr>
+            <th>RAM & Storage</th>
+            ${items.map((p) => `<td style="text-align:center;">${escHtml(p.specs?.ram || "-")}</td>`).join("")}
+          </tr>
+          <tr>
+            <th>Camera</th>
+            ${items.map((p) => `<td style="text-align:center;">${escHtml(p.specs?.camera || "-")}</td>`).join("")}
+          </tr>
+          <tr>
+            <th>Processor</th>
+            ${items.map((p) => `<td style="text-align:center;">${escHtml(p.specs?.processor || "-")}</td>`).join("")}
+          </tr>
+          <tr>
+            <th>Display</th>
+            ${items.map((p) => `<td style="text-align:center;">${escHtml(p.specs?.display || "-")}</td>`).join("")}
+          </tr>
+          <tr>
+            <th>Battery</th>
+            ${items.map((p) => `<td style="text-align:center;">${escHtml(p.specs?.battery || "-")}</td>`).join("")}
+          </tr>
+          <tr>
+            <th>Buy</th>
+            ${items.map((p) => `<td style="text-align:center;"><a href="${escHtml(p.affiliateLink || '#')}" target="_blank" rel="nofollow sponsored" class="amazon-buy-btn">Buy on Amazon ↗</a></td>`).join("")}
+          </tr>
+        </table>
+      `;
+      openModal("compareModal");
+    }
+
+    function openWishlistModal() {
+      const items = wishlist.map((id) => state.products.find((p) => p.id === id)).filter(Boolean);
+      const body = document.getElementById("wishlistModalBody");
+      if (!items.length) {
+        body.innerHTML = `<p style="text-align:center; padding:24px; color:#475569;">No saved items in your wishlist yet.</p>`;
+      } else {
+        body.innerHTML = items.map((p) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid #e2e8f0;">
+            <div>
+              <strong>${escHtml(p.title)}</strong>
+              <div style="font-size:0.84rem; font-weight:800; color:#059669;">${formatRupees(p.price)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <a href="${escHtml(p.affiliateLink || '#')}" target="_blank" rel="nofollow sponsored" class="amazon-buy-btn" style="padding:6px 12px; font-size:0.76rem;">Buy ↗</a>
+              <button type="button" class="sm-btn sm-del" onclick="toggleWish('${p.id}'); openWishlistModal();">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      openModal("wishlistModal");
+    }
+
+    function openPolicyModal(title) {
+      document.getElementById("policyModalTitle").textContent = title;
+      const map = {
+        "About Us": `${state.settings.title} is a modern gadget comparison and Amazon deal discovery website.`,
+        "Privacy Policy": `Your wishlist and product preferences are saved locally in your browser.`,
+        "Affiliate Disclosure": state.settings.disclosure
+      };
+      document.getElementById("policyModalText").textContent = map[title] || "";
+      openModal("policyModal");
+    }
+
+    /* Modals Helper */
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    /* Admin Gate & Dashboard */
+    function openAdminLogin() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinErr").style.display = "none";
+      openModal("adminLoginModal");
+    }
+
+    function checkAdminPin() {
+      const val = document.getElementById("adminPinInput").value;
+      if (val === state.settings.adminPin) {
+        closeModal("adminLoginModal");
+        populateAdminUI();
+        openModal("adminDashboardModal");
+      } else {
+        document.getElementById("adminPinErr").style.display = "block";
+      }
+    }
+
+    function switchAdminSection(secId, btn) {
+      document.querySelectorAll(".admin-tab").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".admin-sec").forEach((s) => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(secId).classList.add("active");
+    }
+
+    /* Multiple Images Handling in Admin */
+    function handleMultipleImagesUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          tempProductImages.push(e.target.result);
+          renderAdminImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function syncUrlTextareaToGallery() {
+      const lines = document.getElementById("inMultiUrls").value
+        .split("\n")
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith("http") || l.startsWith("data:image"));
+      const uploadedBase64 = tempProductImages.filter((src) => src.startsWith("data:image"));
+      tempProductImages = [...uploadedBase64, ...lines];
+      renderAdminImagePreviews();
+    }
+
+    function removeTempImage(idx) {
+      tempProductImages.splice(idx, 1);
+      renderAdminImagePreviews();
+    }
+
+    function renderAdminImagePreviews() {
+      const box = document.getElementById("adminMultiImgPreview");
+      box.innerHTML = tempProductImages.map((src, i) => `
+        <div class="preview-thumb-wrap">
+          <img src="${src}" />
+          <button type="button" onclick="removeTempImage(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function populateAdminUI() {
+      document.getElementById("inProdCategory").innerHTML = state.categories.map((c) => `<option value="${escAttr(c.name)}">${escHtml(c.name)}</option>`).join("");
+      document.getElementById("inProdBrand").innerHTML = state.brands.map((b) => `<option value="${escAttr(b)}">${escHtml(b)}</option>`).join("");
+
+      document.getElementById("adminProductsBody").innerHTML = state.products.length
+        ? state.products.map((p) => {
+          const disc = calcDiscountPercent(p.mrp, p.price);
+          const imgs = getProductImages(p);
+          return `
+            <tr>
+              <td><strong>${escHtml(p.title)}</strong></td>
+              <td>${escHtml(p.brand)} / ${escHtml(p.category)}</td>
+              <td>${formatRupees(p.price)} ${disc > 0 ? `<span style="color:#059669; font-weight:800;">(${disc}% off)</span>` : ""}</td>
+              <td>${imgs.length} photo(s)</td>
+              <td>
+                <button type="button" class="sm-btn sm-edit" onclick="editProductEntry('${p.id}')">Edit</button>
+                <button type="button" class="sm-btn sm-del" onclick="deleteProductEntry('${p.id}')">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:#64748b;">No products added yet.</td></tr>`;
+
+      document.getElementById("adminBannersBody").innerHTML = state.banners.length
+        ? state.banners.map((b, i) => `
+          <tr>
+            <td>${b.image ? `<img src="${b.image}" style="width:75px; height:40px; object-fit:cover; border-radius:6px;" />` : "Text Banner"}</td>
+            <td><strong>${escHtml(b.title || "Offer")}</strong></td>
+            <td><button type="button" class="sm-btn sm-del" onclick="removeBanner(${i})">Delete</button></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="3" style="text-align:center; color:#64748b;">No banners added yet.</td></tr>`;
+
+      document.getElementById("adminCatsChips").innerHTML = state.categories.map((c, i) => `
+        <span class="active-chip">${c.icon} ${escHtml(c.name)} <button type="button" onclick="removeCategory(${i})" style="color:#dc2626; font-weight:900;">✕</button></span>
+      `).join("");
+
+      document.getElementById("adminBrandsChips").innerHTML = state.brands.map((b, i) => `
+        <span class="active-chip">${escHtml(b)} <button type="button" onclick="removeBrand(${i})" style="color:#dc2626; font-weight:900;">✕</button></span>
+      `).join("");
+
+      document.getElementById("setSiteTitle").value = state.settings.title;
+      document.getElementById("setSiteTagline").value = state.settings.tagline;
+      document.getElementById("setSiteDisclosure").value = state.settings.disclosure;
+      document.getElementById("setAdminPin").value = state.settings.adminPin;
+    }
+
+    function saveProductEntry() {
+      const editId = document.getElementById("editingProdId").value;
+      const title = document.getElementById("inProdTitle").value.trim();
+      const category = document.getElementById("inProdCategory").value;
+      const brand = document.getElementById("inProdBrand").value;
+      const mrp = Number(document.getElementById("inProdMrp").value) || 0;
+      const price = Number(document.getElementById("inProdPrice").value) || 0;
+      const rating = Number(document.getElementById("inProdRating").value) || 4.5;
+      const section = document.getElementById("inProdSection").value;
+      const affiliateLink = document.getElementById("inProdAffLink").value.trim();
+      const fullDescription = document.getElementById("inProdFullDesc").value.trim();
+
+      const specs = {
+        ram: document.getElementById("inSpecRam").value.trim(),
+        camera: document.getElementById("inSpecCamera").value.trim(),
+        processor: document.getElementById("inSpecProcessor").value.trim(),
+        display: document.getElementById("inSpecDisplay").value.trim(),
+        battery: document.getElementById("inSpecBattery").value.trim(),
+        extra: document.getElementById("inSpecExtra").value.trim()
+      };
+
+      if (!title || !price || !affiliateLink) {
+        alert("Please fill in Product Title, Discounted Price (₹), and Amazon Affiliate Link.");
+        return;
+      }
+
+      const productObj = {
+        id: editId || ("p_" + Date.now()),
+        createdAt: Date.now(),
+        title,
+        category,
+        brand,
+        mrp: mrp > price ? mrp : price,
+        price,
+        rating,
+        section,
+        affiliateLink,
+        specs,
+        fullDescription,
+        images: [...tempProductImages]
+      };
+
+      if (editId) {
+        const idx = state.products.findIndex((x) => x.id === editId);
+        if (idx !== -1) state.products[idx] = productObj;
+      } else {
+        state.products.unshift(productObj);
+      }
+
+      clearProductForm();
+      persistStore();
+      populateAdminUI();
+    }
+
+    function editProductEntry(id) {
+      const p = state.products.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("prodFormTitle").textContent = "Edit: " + p.title;
+      document.getElementById("editingProdId").value = p.id;
+      document.getElementById("inProdTitle").value = p.title;
+      document.getElementById("inProdCategory").value = p.category;
+      document.getElementById("inProdBrand").value = p.brand;
+      document.getElementById("inProdMrp").value = p.mrp || p.price;
+      document.getElementById("inProdPrice").value = p.price;
+      document.getElementById("inProdRating").value = p.rating || 4.5;
+      document.getElementById("inProdSection").value = p.section || "Latest";
+      document.getElementById("inProdAffLink").value = p.affiliateLink || "";
+      document.getElementById("inProdFullDesc").value = p.fullDescription || "";
+
+      document.getElementById("inSpecRam").value = p.specs?.ram || "";
+      document.getElementById("inSpecCamera").value = p.specs?.camera || "";
+      document.getElementById("inSpecProcessor").value = p.specs?.processor || "";
+      document.getElementById("inSpecDisplay").value = p.specs?.display || "";
+      document.getElementById("inSpecBattery").value = p.specs?.battery || "";
+      document.getElementById("inSpecExtra").value = p.specs?.extra || "";
+
+      tempProductImages = Array.isArray(p.images) ? [...p.images] : (p.image ? [p.image] : []);
+      document.getElementById("inMultiUrls").value = tempProductImages.filter((u) => u.startsWith("http")).join("\n");
+      renderAdminImagePreviews();
+    }
+
+    function deleteProductEntry(id) {
+      if (!confirm("Delete this product?")) return;
+      state.products = state.products.filter((x) => x.id !== id);
+      wishlist = wishlist.filter((x) => x !== id);
+      compareList = compareList.filter((x) => x !== id);
+      persistStore();
+      populateAdminUI();
+    }
+
+    function clearProductForm() {
+      document.getElementById("prodFormTitle").textContent = "Add New Product";
+      document.getElementById("editingProdId").value = "";
+      document.getElementById("inProdTitle").value = "";
+      document.getElementById("inProdMrp").value = "";
+      document.getElementById("inProdPrice").value = "";
+      document.getElementById("inProdRating").value = "4.5";
+      document.getElementById("inProdAffLink").value = "";
+      document.getElementById("inProdFullDesc").value = "";
+      document.getElementById("inSpecRam").value = "";
+      document.getElementById("inSpecCamera").value = "";
+      document.getElementById("inSpecProcessor").value = "";
+      document.getElementById("inSpecDisplay").value = "";
+      document.getElementById("inSpecBattery").value = "";
+      document.getElementById("inSpecExtra").value = "";
+      document.getElementById("inMultiFiles").value = "";
+      document.getElementById("inMultiUrls").value = "";
+      tempProductImages = [];
+      renderAdminImagePreviews();
+    }
+
+    /* Banner CRUD */
+    function uploadSingleBannerImg(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => { document.getElementById("inBanUrl").value = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function publishBanner() {
+      const badge = document.getElementById("inBanBadge").value.trim();
+      const title = document.getElementById("inBanTitle").value.trim();
+      const image = document.getElementById("inBanUrl").value.trim();
+      const link = document.getElementById("inBanLink").value.trim();
+      if (!title && !image) {
+        alert("Enter banner headline or upload/paste an image.");
+        return;
+      }
+      state.banners.push({ id: "b_" + Date.now(), badge, title, image, link });
+      document.getElementById("inBanBadge").value = "";
+      document.getElementById("inBanTitle").value = "";
+      document.getElementById("inBanUrl").value = "";
+      document.getElementById("inBanLink").value = "";
+      persistStore();
+      populateAdminUI();
+    }
+
+    function removeBanner(idx) {
+      state.banners.splice(idx, 1);
+      persistStore();
+      populateAdminUI();
+    }
+
+    /* Categories & Brands CRUD */
+    function addNewCategory() {
+      const icon = document.getElementById("inNewCatIco").value.trim() || "📦";
+      const name = document.getElementById("inNewCatName").value.trim();
+      if (!name) return;
+      state.categories.push({ id: "c_" + Date.now(), icon, name });
+      document.getElementById("inNewCatName").value = "";
+      persistStore();
+      populateAdminUI();
+    }
+
+    function removeCategory(idx) {
+      state.categories.splice(idx, 1);
+      persistStore();
+      populateAdminUI();
+    }
+
+    function addNewBrand() {
+      const name = document.getElementById("inNewBrandName").value.trim();
+      if (!name || state.brands.some((b) => norm(b) === norm(name))) return;
+      state.brands.push(name);
+      document.getElementById("inNewBrandName").value = "";
+      persistStore();
+      populateAdminUI();
+    }
+
+    function removeBrand(idx) {
+      state.brands.splice(idx, 1);
+      persistStore();
+      populateAdminUI();
+    }
+
+    /* Settings & JSON Backup */
+    function saveSiteSettings() {
+      state.settings.title = document.getElementById("setSiteTitle").value.trim() || "A2ZPicks";
+      state.settings.tagline = document.getElementById("setSiteTagline").value.trim() || "Discover Better Products. Make Smarter Choices.";
+      state.settings.disclosure = document.getElementById("setSiteDisclosure").value.trim();
+      const pin = document.getElementById("setAdminPin").value.trim();
+      if (pin) state.settings.adminPin = pin;
+      persistStore();
+      alert("Settings saved!");
+    }
+
+    function downloadJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `a2zpicks-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreJsonBackup(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.products)) {
+            alert("Invalid JSON backup.");
+            return;
+          }
+          state = data;
+          persistStore();
+          populateAdminUI();
+          alert("Backup restored!");
+        } catch (err) {
+          alert("Error reading JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escAttr(s) {
+      return String(s || "").replace(/'/g, "\\'");
+    }
+
+    renderEverything();
+  </script>
+</body>
+</html>
